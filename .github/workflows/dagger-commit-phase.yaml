@@ -28,12 +28,12 @@ jobs:
       image-digest: ${{ steps.commit.outputs.image-digest }}
     steps:
       - name: Hämta app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: app
 
       - name: Hämta Pipeline
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: simonbrundin/deployment-pipeline
           ref: refs/tags/v1.20

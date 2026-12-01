@@ -43,7 +43,7 @@ jobs:
 
     steps:
       - name: Hämta manifestfiler
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           sparse-checkout: |
             environments
@@ -126,7 +126,7 @@ jobs:
           git push -u origin "$BRANCH" || true
 
       - name: Skapa eller uppdatera PR
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ steps.get-pr-number.outputs.branch_name }}
