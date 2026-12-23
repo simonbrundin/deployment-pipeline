@@ -33,6 +33,10 @@ on:
         description: "Runner-etikett (t.ex. ubuntu-latest eller plan-runners-amd64)"
         type: string
         default: "ubuntu-latest"
+      use-qemu:
+        description: "Sätt upp QEMU för multiarch-bygge (stäng av om Dockerfilen bara kör på BUILDPLATFORM)"
+        type: boolean
+        default: true
 jobs:
   build-image:
     name: Bygg image från Dockerfile
@@ -46,6 +50,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Set up QEMU
+        if: ${{ inputs.use-qemu }}
         uses: docker/setup-qemu-action@v4
       - name: Build Docker image
         uses: docker/build-push-action@v7
@@ -72,6 +77,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Set up QEMU
+        if: ${{ inputs.use-qemu }}
         uses: docker/setup-qemu-action@v4
       - name: Login to Registry
         run: |
