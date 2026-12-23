@@ -25,6 +25,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Installera verktyg (self-hosted)
+        if: ${{ inputs.runner != 'ubuntu-latest' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xz-utils zstd
+
       - name: Sätt upp Node (self-hosted)
         if: ${{ inputs.runner != 'ubuntu-latest' }}
         uses: actions/setup-node@v4
