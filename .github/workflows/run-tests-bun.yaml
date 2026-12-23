@@ -7,11 +7,15 @@ on:
         description: "Sökväg till package.json-katalog"
         type: string
         default: "."
+      runner:
+        description: "Runner-etikett (t.ex. ubuntu-latest eller plan-runners-amd64)"
+        type: string
+        default: "ubuntu-latest"
 
 jobs:
   run-bun-tests:
     name: Kör tester via Bun
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
 
     defaults:
       run:
@@ -20,6 +24,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Sätt upp Node (self-hosted)
+        if: ${{ inputs.runner != 'ubuntu-latest' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2

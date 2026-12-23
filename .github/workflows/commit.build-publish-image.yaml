@@ -29,10 +29,14 @@ on:
         description: "Build platforms (e.g. linux/amd64,linux/arm64)"
         type: string
         default: "linux/amd64"
+      runner:
+        description: "Runner-etikett (t.ex. ubuntu-latest eller plan-runners-amd64)"
+        type: string
+        default: "ubuntu-latest"
 jobs:
   build-image:
     name: Bygg image från Dockerfile
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     permissions:
       contents: read
       packages: write
@@ -55,7 +59,7 @@ jobs:
 
   publish-image:
     name: Publicera image på registry
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     needs: build-image
     permissions:
       contents: read
